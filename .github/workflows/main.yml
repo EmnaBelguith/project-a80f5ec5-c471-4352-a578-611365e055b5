@@ -1,0 +1,27 @@
+name: Python CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Build and Push Docker image
+      uses: docker/build-push-action@v4
+      with:
+        context: .
+        file: ./Dockerfile
+        push: true
+        tags: | 
+          ghcr.io/EmnaBelguith/project-a80f5ec5-c471-4352-a578-611365e055b5:latest
+          ghcr.io/EmnaBelguith/project-a80f5ec5-c471-4352-a578-611365e055b5:${{ github.sha }}
